@@ -1,35 +1,26 @@
-# Promotienda — Web-Based Local Business Platform
+# Promotienda — Role-Based Web Platform
 
-**Promotienda** is a centralized, web-based platform designed to help local and small businesses overcome low online visibility. Instead of relying on scattered social media pages or costly ad campaigns, business owners get one easy-to-use hub to showcase products, services, discounts, and contact information—while shoppers discover nearby local businesses through search, category filters, and an interactive neighborhood map.
+**Promotienda** is a centralized, web-based platform that helps local and small businesses overcome low online visibility with built-in advertising techniques and transparent service fees/commissions—now separated into **three distinct role-based interfaces**.
 
-## Key Features
+## Separate Role Views
 
-- **Home Overview** — Explains the local visibility challenge, highlights featured neighborhood shops, live coupon deals, and built-in advertising techniques.
-- **Discover Local Shops (`#discover`)** — Searchable business directory with category filters, `Active Deal` / `Open Now` / `Saved Only` toggles, sorting, and a synchronized **Map + List** view with clickable pins.
-- **Storefront Modal & Commission Flow** — Displays products, services, active promo codes, hours, story, and contact details, plus a simulated order checkout showing the exact Promotienda commission split.
-- **Ad Studio (`#ad-studio`)** — Built-in marketing builder with **6 advertising techniques** (*Flash Sale Urgency*, *Bundle & Save Combo*, *First-Visit Welcome*, *Local Spotlight Story*, *Loyalty Repeat Reward*, and *Weekend Market Special*), live multi-format previews (*Directory Ad*, *Printable Flyer*, *Social Caption & Hashtags*), and optional Local Spotlight Boost service fee selection.
-- **Pricing, Service Fees & Commission (`#pricing`)** — Three transparent plans (`Starter Local`, `Growth Shop`, `Neighborhood Pro`) with Monthly/Annual billing toggle, full fee schedule table, and an interactive **Commission & Take-Home Profit Calculator**.
-- **Owner Portal (`#portal`)** — Dashboard with KPI cards, campaign management (pause/resume/delete), **Commission Ledger**, quick-add product/service form, and a **Register Shop** flow. All changes persist in the browser via `localStorage`.
+| Role | Entry Page | Access | Features |
+| :--- | :--- | :--- | :--- |
+| **Customer** | `index.html` | **Public (No Login)** | Browse approved local shops, products, services, active promotions & coupon codes, interactive neighborhood map, saved bookmarks, and guest order reservation (no internal commission info exposed). |
+| **Shop Owner** | `owner.html` | **Login / Register** via `auth.html` | Scoped strictly to the owner's own shop: overview KPIs, edit shop & manage products/services, **6-technique Ad Studio** (Directory Ad, Printable Flyer, Social Caption & Boost fee toggle), campaign controls, sales & commission payout ledger, plan switcher & profit calculator. |
+| **Admin** | `admin.html` | **Admin Login** via `auth.html?mode=admin` | Platform-wide command center: approve/suspend/feature shops, moderate/boost/remove ad campaigns, enable/disable owner accounts, revenue & commission ledger with **CSV export**, and live **Fee & Commission Settings** editor. |
+
+## Demo Accounts (Prototype)
+
+- **Shop Owner (Hearth & Crumb Bakery):** `elena@hearthandcrumb.local` / `owner123`
+- **Shop Owner (Roast & Linden Coffee):** `david@roastandlinden.local` / `owner123`
+- **Administrator:** `admin@promotienda.local` / `admin123`
+- **New Shop Owner:** Click **Register Shop** on `auth.html?mode=register` to create an owner account and submit a new shop (appears as *Pending Approval* until approved by an Admin).
+
+> **Note:** This static demo uses browser `localStorage` for persistence and simulated authentication. For production deployment (e.g., on XAMPP with PHP/MySQL or Node.js), replace `data.js` storage/auth with server-side endpoints, password hashing (`bcrypt`/`argon2`), and session tokens.
 
 ## Run Locally
 
-### Option 1: Node.js static server
-```bash
-node server.js
-```
-Then open `http://127.0.0.1:4173` in your browser.
-
-### Option 2: Direct open
-Open `index.html` directly in any modern web browser.
-
-## Project Structure
-
-```text
-promotienda/
-├── index.html      # Multi-view app layout and modals
-├── styles.css      # Editorial responsive design system
-├── data.js         # Seeded shops, ad techniques, pricing plans, and ledger
-├── app.js          # App logic, filters, map sync, Ad Studio, calculator & localStorage
-├── server.js       # Zero-dependency Node.js local static server
-└── assets/         # Editorial shop & hero photography
-```
+- **Via XAMPP:** Start **Apache** and open `http://localhost/Promotienda/`
+- **Via Node.js:** Run `node server.js` and open `http://127.0.0.1:4173`
+- **Directly:** Double-click `index.html`

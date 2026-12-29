@@ -3,20 +3,20 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Promotienda — Put Local Shops on the Map</title>
-  <meta name="description" content="Promotienda is a centralized web-based platform that helps local and small businesses overcome low online visibility with built-in advertising techniques and transparent fees." />
+  <title>Promotienda — Discover Local Shops &amp; Promotions</title>
+  <meta name="description" content="Explore hidden-gem local shops, browse products and services, and grab active neighborhood promotions—no login required." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
-  <!-- ======================== NAVBAR ======================== -->
+  <!-- ======================== CUSTOMER NAVBAR (NO LOGIN REQUIRED) ======================== -->
   <header class="navbar">
     <div class="container nav-inner">
-      <a href="#home" class="brand" data-route="home" aria-label="Promotienda Home">
+      <a href="#top" class="brand" aria-label="Promotienda Customer View">
         <span class="brand-mark" aria-hidden="true">
-          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
             <path d="M3 9l1.5-5h15L21 9" />
             <path d="M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0" />
             <path d="M5 12v8a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-8" />
@@ -26,23 +26,21 @@
         <span>Promotienda</span>
       </a>
 
-      <nav class="nav-links" id="navLinks" aria-label="Primary navigation">
-        <button class="nav-link active" data-route="home">Home</button>
-        <button class="nav-link" data-route="discover">Discover Shops</button>
-        <button class="nav-link" data-route="ad-studio">Ad Studio</button>
-        <button class="nav-link" data-route="pricing">Pricing &amp; Fees</button>
-        <button class="nav-link" data-route="portal">Owner Portal</button>
+      <nav class="nav-links" id="navLinks" aria-label="Shopper navigation">
+        <a class="nav-link active" href="#promotions">What's Promoted</a>
+        <a class="nav-link" href="#discover">Discover Shops</a>
+        <a class="nav-link" href="#featured-products">Popular Products</a>
       </nav>
 
       <div class="nav-actions">
-        <button class="btn btn-outline btn-sm saved-badge-btn" id="openSavedBtn" type="button">
+        <button class="btn btn-outline btn-sm" id="openSavedBtn" type="button">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" />
           </svg>
           <span>Saved</span>
           <span class="count-dot" id="savedCount">0</span>
         </button>
-        <button class="btn btn-primary btn-sm" id="listShopNavBtn" type="button">List Your Shop</button>
+        <a class="btn btn-ghost btn-sm" href="./auth.html?mode=login" id="partnerLoginLink">Partner Login</a>
         <button class="mobile-toggle" id="mobileMenuBtn" type="button" aria-label="Toggle menu">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
             <line x1="3" y1="6" x2="21" y2="6" />
@@ -54,555 +52,166 @@
     </div>
   </header>
 
-  <main>
-    <!-- ======================== HOME VIEW ======================== -->
-    <section class="view active" id="view-home">
-      <div class="hero">
-        <div class="container hero-grid">
-          <div>
-            <span class="eyebrow">Centralized Local Commerce Platform</span>
-            <h1>Put your local shop <em>on the map.</em></h1>
-            <p class="hero-lead">
-              Small business owners shouldn't stay invisible behind scattered social media pages or unaffordable ads.
-              Promotienda unites products, services, discounts, contact info, and ready-to-run advertising techniques in one easy neighborhood hub.
-            </p>
+  <main id="top">
+    <!-- ======================== HERO ======================== -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow pine">Shop Local · No Account Needed</span>
+          <h1>Discover hidden gems in <em>your neighborhood.</em></h1>
+          <p class="hero-lead">
+            Browse verified local shops, explore handcrafted products and honest services, and claim live discounts promoted directly by neighborhood business owners.
+          </p>
 
-            <form class="hero-search" id="heroSearchForm">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6e675f" stroke-width="2.2" stroke-linecap="round">
+          <form class="hero-search" id="heroSearchForm">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6e675f" stroke-width="2.2" stroke-linecap="round">
+              <circle cx="11" cy="11" r="8" />
+              <line x1="21" y1="21" x2="16.65" y2="16.65" />
+            </svg>
+            <input id="heroSearchInput" type="text" placeholder="Search bakeries, coffee, mugs, bike repair, gifts..." aria-label="Search local shops or products" />
+            <button class="btn btn-primary" type="submit">Explore</button>
+          </form>
+
+          <div class="hero-proof">
+            <div class="hero-stat">
+              <strong id="statShopCount">6</strong>
+              <span>Open local shops</span>
+            </div>
+            <div class="hero-stat">
+              <strong id="statPromoCount">4</strong>
+              <span>Active promotions</span>
+            </div>
+            <div class="hero-stat">
+              <strong id="statProductCount">18</strong>
+              <span>Products &amp; services</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="hero-photo-frame">
+            <img src="./assets/hero-market.jpg" alt="Sunlit local business street with bakery and coffee shop" />
+          </div>
+          <div class="floating-card floating-reach">
+            <span class="dot" aria-hidden="true"></span>
+            <div>
+              <strong>Live Local Deals</strong>
+              <span>Updated directly by shop owners</span>
+            </div>
+          </div>
+          <div class="floating-card floating-deal" id="heroFloatingDeal" role="button" tabindex="0">
+            <div class="tag" id="heroDealTag">Featured Promotion</div>
+            <strong id="heroDealTitle">20% Off Morning Pastry Box</strong>
+            <span id="heroDealShop">Hearth &amp; Crumb Bakery · Tap to view</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================== ACTIVE PROMOTIONS ======================== -->
+    <section class="page-band alt" id="promotions">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow amber">Currently Promoted</span>
+            <h2>Featured deals &amp; promotions</h2>
+            <p>Grab limited-time discounts, bundles, and neighborhood specials promoted right now on Promotienda. No login required.</p>
+          </div>
+        </div>
+        <div class="deals-strip" id="promotedDealsGrid"></div>
+      </div>
+    </section>
+
+    <!-- ======================== DISCOVER SHOPS & MAP ======================== -->
+    <section class="page-band" id="discover">
+      <div class="container">
+        <div class="section-head" style="margin-bottom:22px;">
+          <div>
+            <span class="eyebrow pine">Local Directory</span>
+            <h2>Browse shops &amp; explore the map</h2>
+            <p>Search by product, service, or neighborhood and filter by category to find exactly what you need locally.</p>
+          </div>
+        </div>
+
+        <div class="toolbar">
+          <div class="toolbar-top">
+            <div class="search-box">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#6e675f" stroke-width="2.2" stroke-linecap="round">
                 <circle cx="11" cy="11" r="8" />
                 <line x1="21" y1="21" x2="16.65" y2="16.65" />
               </svg>
-              <input id="heroSearchInput" type="text" placeholder="Search sourdough, coffee, bike repair, gifts..." aria-label="Search local businesses" />
-              <button class="btn btn-primary" type="submit">Find Local</button>
-            </form>
-
-            <div class="hero-ctas">
-              <button class="btn btn-dark" type="button" data-route="ad-studio">Try Ad Studio</button>
-              <button class="btn btn-outline" type="button" data-route="pricing">See Fees &amp; Commission</button>
+              <input id="discoverSearch" type="text" placeholder="Search shops, products (e.g. croissant, mug, tune-up)..." />
             </div>
 
-            <div class="hero-proof">
-              <div class="hero-stat">
-                <strong id="statShopCount">6</strong>
-                <span>Verified local shops</span>
-              </div>
-              <div class="hero-stat">
-                <strong id="statCampaignCount">4</strong>
-                <span>Active promotions</span>
-              </div>
-              <div class="hero-stat">
-                <strong>2.5%–8%</strong>
-                <span>Transparent commission</span>
-              </div>
+            <select id="discoverSort" class="select-pill" aria-label="Sort shops">
+              <option value="recommended">Sort: Featured</option>
+              <option value="rating">Sort: Highest Rated</option>
+              <option value="discount">Sort: Biggest Discount</option>
+            </select>
+
+            <div class="toggle-pills" role="group" aria-label="View layout">
+              <button type="button" id="layoutMapBtn" class="active">Map + List</button>
+              <button type="button" id="layoutGridBtn">Full Grid</button>
             </div>
           </div>
 
-          <div class="hero-visual">
-            <div class="hero-photo-frame">
-              <img src="./assets/hero-market.jpg" alt="Sunlit neighborhood street with artisan bakery and cozy terracotta-awning coffee shop" />
-            </div>
-
-            <div class="floating-card floating-reach">
-              <span class="dot" aria-hidden="true"></span>
-              <div>
-                <strong>+13,360 Local Views</strong>
-                <span>From nearby shoppers this month</span>
-              </div>
-            </div>
-
-            <div class="floating-card floating-deal" id="heroFloatingDeal" role="button" tabindex="0">
-              <div class="tag">Live Flash Deal · DAWN20</div>
-              <strong>20% Off Morning Pastry Box</strong>
-              <span>Hearth &amp; Crumb Bakery · Tap to inspect</span>
+          <div class="chips-row">
+            <div id="categoryChips" style="display:flex;flex-wrap:wrap;gap:8px;"></div>
+            <div style="margin-left:auto;display:flex;gap:8px;flex-wrap:wrap;">
+              <button type="button" class="chip filter-toggle" id="filterDiscountBtn">Active Deal</button>
+              <button type="button" class="chip filter-toggle" id="filterOpenBtn">Open Now</button>
+              <button type="button" class="chip filter-toggle" id="filterSavedBtn">Saved Only</button>
             </div>
           </div>
         </div>
-      </div>
 
-      <!-- Problem -> Solution Band -->
-      <div class="page-band alt">
-        <div class="container">
-          <div class="story-grid">
-            <article class="story-card problem">
-              <span class="eyebrow">The Reality Today</span>
-              <h3>Great local shops stay practically invisible online.</h3>
-              <p class="story-quote">
-                "Local and small business owners don't have the time or budget for big advertising, and relying on scattered social media pages isn't cutting it. People want to shop local—they just can't find these hidden gems when they search."
-              </p>
-              <ul class="story-list">
-                <li>
-                  <span class="icon-pill">!</span>
-                  <span>Fragmented profiles spread across social apps with unpredictable reach.</span>
-                </li>
-                <li>
-                  <span class="icon-pill">!</span>
-                  <span>Expensive ad managers built for big brands, not busy shopkeepers.</span>
-                </li>
-                <li>
-                  <span class="icon-pill">!</span>
-                  <span>No single place showing live discounts, hours, prices, and direct contacts.</span>
-                </li>
-              </ul>
-            </article>
+        <p id="discoverResultCount" style="margin:0 0 14px;font-size:0.87rem;color:var(--ink-muted);font-weight:600;"></p>
 
-            <article class="story-card solution">
-              <span class="eyebrow pine">The Promotienda Fix</span>
-              <h3>One central place to get found, promote smarter &amp; grow.</h3>
-              <p class="story-quote">
-                Promotienda brings neighborhood discovery, built-in advertising techniques, and fair pay-as-you-grow commission into a single web-based system designed for everyday owners.
-              </p>
-              <ul class="story-list">
-                <li>
-                  <span class="icon-pill">✓</span>
-                  <span><strong>Centralized Storefront &amp; Map:</strong> Products, services, deals &amp; contact details searchable by category.</span>
-                </li>
-                <li>
-                  <span class="icon-pill">✓</span>
-                  <span><strong>Guided Ad Studio:</strong> Build flash sales, bundles, flyers &amp; social captions in 2 minutes.</span>
-                </li>
-                <li>
-                  <span class="icon-pill">✓</span>
-                  <span><strong>Fair Commission Model:</strong> Free to list, modest service fee or 2.5%–8% commission only when Promotienda brings a sale.</span>
-                </li>
-              </ul>
-            </article>
-          </div>
-        </div>
-      </div>
+        <div class="discover-split with-map" id="discoverSplit">
+          <div class="grid-2" id="discoverShopsGrid"></div>
 
-      <!-- Featured Local Shops -->
-      <div class="page-band">
-        <div class="container">
-          <div class="section-head">
-            <div>
-              <span class="eyebrow pine">Neighborhood Picks</span>
-              <h2>Discover hidden gems nearby</h2>
-              <p>Handpicked local businesses showcasing fresh products, honest services, and active community discounts.</p>
+          <aside class="map-panel" id="discoverMapPanel">
+            <div class="map-panel-head">
+              <strong>Neighborhood Map</strong>
+              <span style="font-size:0.78rem;color:var(--ink-muted);">Click a pin to view shop</span>
             </div>
-            <button class="btn btn-outline" type="button" data-route="discover">Browse All Shops →</button>
-          </div>
-          <div class="grid-3" id="featuredShopsGrid"></div>
-        </div>
-      </div>
-
-      <!-- Live Deals Strip -->
-      <div class="page-band alt">
-        <div class="container">
-          <div class="section-head">
-            <div>
-              <span class="eyebrow amber">Active Campaigns</span>
-              <h2>Live deals built with Ad Studio</h2>
-              <p>Every coupon below was launched by a shop owner using Promotienda's built-in advertising techniques.</p>
+            <div class="map-canvas">
+              <svg class="map-svg" viewBox="0 0 600 460" preserveAspectRatio="none" aria-hidden="true">
+                <rect x="38" y="34" width="120" height="86" rx="18" fill="#dce6d5" />
+                <circle cx="485" cy="365" r="64" fill="#dce6d5" />
+                <path d="M-20,385 C120,340 240,425 360,365 C470,310 530,270 620,295" fill="none" stroke="#c8dce6" stroke-width="26" stroke-linecap="round" />
+                <path d="M0,150 L600,150" stroke="#ffffff" stroke-width="16" />
+                <path d="M0,290 L600,290" stroke="#ffffff" stroke-width="13" />
+                <path d="M185,0 L185,460" stroke="#ffffff" stroke-width="14" />
+                <path d="M390,0 L390,460" stroke="#ffffff" stroke-width="16" />
+                <path d="M120,0 L310,460" stroke="#ffffff" stroke-width="8" stroke-dasharray="10 6" opacity="0.6" />
+                <text x="64" y="138" font-size="11" font-weight="700" fill="#8b8277" letter-spacing="1.2">MAPLE STREET</text>
+                <text x="225" y="138" font-size="11" font-weight="700" fill="#8b8277" letter-spacing="1.2">OLD STATION</text>
+                <text x="424" y="276" font-size="11" font-weight="700" fill="#8b8277" letter-spacing="1.2">ARTISAN ALLEY</text>
+                <text x="58" y="276" font-size="11" font-weight="700" fill="#8b8277" letter-spacing="1.2">WESTBRIDGE ROW</text>
+              </svg>
+              <div id="mapPinsLayer"></div>
             </div>
-            <button class="btn btn-dark" type="button" data-route="ad-studio">Create a Promotion</button>
-          </div>
-          <div class="deals-strip" id="homeDealsStrip"></div>
-        </div>
-      </div>
-
-      <!-- 6 Advertising Techniques Preview -->
-      <div class="page-band">
-        <div class="container">
-          <div class="section-head">
-            <div>
-              <span class="eyebrow">Built-In Marketing</span>
-              <h2>6 proven advertising techniques, ready to launch</h2>
-              <p>No marketing degree required. Pick a technique, adjust your offer, and Promotienda generates your directory card, printable flyer, and social caption.</p>
+            <div class="map-legend">
+              <span>Live neighborhood directory</span>
+              <span>Synced with search &amp; filters</span>
             </div>
-            <button class="btn btn-primary" type="button" data-route="ad-studio">Open Ad Studio →</button>
-          </div>
-          <div class="grid-3" id="homeTechniquesGrid"></div>
-        </div>
-      </div>
-
-      <!-- Transparent Commission Banner -->
-      <div class="page-band alt">
-        <div class="container">
-          <div class="panel" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px;background:#1c2d23;color:#f6f3ee;border-color:#1c2d23;">
-            <div style="max-width:650px;">
-              <span class="eyebrow pine">Transparent Service Fees</span>
-              <h2 class="font-display" style="font-size:clamp(1.7rem,3vw,2.35rem);margin-top:12px;">Free to put your shop on the map. Fair commission when you sell.</h2>
-              <p style="margin:10px 0 0;color:#d6e0d9;">
-                Plans start at $0/month (8% commission per completed order), drop to 5% on Growth ($19/mo), or 2.5% on Neighborhood Pro ($49/mo). Optional Spotlight ad boosts start at just $3–$9 per week.
-              </p>
-            </div>
-            <div style="display:flex;gap:12px;flex-wrap:wrap;">
-              <button class="btn btn-primary btn-lg" type="button" data-route="pricing">Calculate Your Net Profit</button>
-              <button class="btn btn-outline btn-lg" type="button" id="ctaRegisterShopBtn" style="background:transparent;color:#fff;border-color:rgba(255,255,255,0.35);">List Your Shop Free</button>
-            </div>
-          </div>
+          </aside>
         </div>
       </div>
     </section>
 
-    <!-- ======================== DISCOVER VIEW ======================== -->
-    <section class="view" id="view-discover">
-      <div class="page-band">
-        <div class="container">
-          <div class="section-head" style="margin-bottom:24px;">
-            <div>
-              <span class="eyebrow pine">Centralized Directory</span>
-              <h2>Explore local shops &amp; deals</h2>
-              <p>Search by product, service, or neighborhood, filter by category, or explore clickable pins on the neighborhood map.</p>
-            </div>
-            <button class="btn btn-primary" type="button" id="discoverListShopBtn">+ Add Your Business</button>
-          </div>
-
-          <div class="toolbar">
-            <div class="toolbar-top">
-              <div class="search-box">
-                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#6e675f" stroke-width="2.2" stroke-linecap="round">
-                  <circle cx="11" cy="11" r="8" />
-                  <line x1="21" y1="21" x2="16.65" y2="16.65" />
-                </svg>
-                <input id="discoverSearch" type="text" placeholder="Search shops, products (e.g. croissant, mug, repair)..." />
-              </div>
-
-              <select id="discoverSort" class="select-pill" aria-label="Sort shops">
-                <option value="recommended">Sort: Recommended</option>
-                <option value="rating">Sort: Highest Rated</option>
-                <option value="discount">Sort: Biggest Discount</option>
-                <option value="views">Sort: Most Viewed</option>
-              </select>
-
-              <div class="toggle-pills" role="group" aria-label="View layout">
-                <button type="button" id="layoutMapBtn" class="active">Map + List</button>
-                <button type="button" id="layoutGridBtn">Full Grid</button>
-              </div>
-            </div>
-
-            <div class="chips-row">
-              <div id="categoryChips" style="display:flex;flex-wrap:wrap;gap:8px;"></div>
-              <div style="margin-left:auto;display:flex;gap:8px;flex-wrap:wrap;">
-                <button type="button" class="chip filter-toggle" id="filterDiscountBtn">Active Deal</button>
-                <button type="button" class="chip filter-toggle" id="filterOpenBtn">Open Now</button>
-                <button type="button" class="chip filter-toggle" id="filterSavedBtn">Saved Only</button>
-              </div>
-            </div>
-          </div>
-
-          <p id="discoverResultCount" style="margin:0 0 16px;font-size:0.88rem;color:var(--ink-muted);font-weight:600;"></p>
-
-          <div class="discover-split with-map" id="discoverSplit">
-            <div class="grid-2" id="discoverShopsGrid"></div>
-
-            <aside class="map-panel" id="discoverMapPanel">
-              <div class="map-panel-head">
-                <strong>Neighborhood Shop Map</strong>
-                <span style="font-size:0.78rem;color:var(--ink-muted);">Click any pin to open storefront</span>
-              </div>
-              <div class="map-canvas" id="neighborhoodMap">
-                <!-- Stylized clean SVG street map -->
-                <svg class="map-svg" viewBox="0 0 600 460" preserveAspectRatio="none" aria-hidden="true">
-                  <!-- Parks -->
-                  <rect x="38" y="34" width="120" height="86" rx="18" fill="#dce6d5" />
-                  <circle cx="485" cy="365" r="64" fill="#dce6d5" />
-                  <!-- River -->
-                  <path d="M-20,385 C120,340 240,425 360,365 C470,310 530,270 620,295" fill="none" stroke="#c8dce6" stroke-width="26" stroke-linecap="round" />
-                  <!-- Roads -->
-                  <path d="M0,150 L600,150" stroke="#ffffff" stroke-width="16" />
-                  <path d="M0,290 L600,290" stroke="#ffffff" stroke-width="13" />
-                  <path d="M185,0 L185,460" stroke="#ffffff" stroke-width="14" />
-                  <path d="M390,0 L390,460" stroke="#ffffff" stroke-width="16" />
-                  <path d="M120,0 L310,460" stroke="#ffffff" stroke-width="8" stroke-dasharray="10 6" opacity="0.6" />
-                  <!-- District labels -->
-                  <text x="64" y="138" font-size="11" font-weight="700" fill="#8b8277" letter-spacing="1.2">MAPLE STREET</text>
-                  <text x="225" y="138" font-size="11" font-weight="700" fill="#8b8277" letter-spacing="1.2">OLD STATION</text>
-                  <text x="424" y="276" font-size="11" font-weight="700" fill="#8b8277" letter-spacing="1.2">ARTISAN ALLEY</text>
-                  <text x="58" y="276" font-size="11" font-weight="700" fill="#8b8277" letter-spacing="1.2">WESTBRIDGE ROW</text>
-                </svg>
-                <div id="mapPinsLayer"></div>
-              </div>
-              <div class="map-legend">
-                <span>Interactive mock neighborhood grid</span>
-                <span>Pins sync live with filters</span>
-              </div>
-            </aside>
+    <!-- ======================== FEATURED PRODUCTS ======================== -->
+    <section class="page-band alt" id="featured-products">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Direct from Local Makers</span>
+            <h2>Popular products &amp; services</h2>
+            <p>Browse standout offerings across neighborhood shops and place a quick pickup inquiry or order—no sign-up needed.</p>
           </div>
         </div>
-      </div>
-    </section>
-
-    <!-- ======================== AD STUDIO VIEW ======================== -->
-    <section class="view" id="view-ad-studio">
-      <div class="page-band">
-        <div class="container">
-          <div class="section-head">
-            <div>
-              <span class="eyebrow">Advertising Technique Builder</span>
-              <h2>Promotienda Ad Studio</h2>
-              <p>Turn any product or service into a high-converting local promotion—complete with directory card, printable counter flyer, and ready-to-post social caption.</p>
-            </div>
-            <button class="btn btn-outline" type="button" data-route="portal">View My Campaigns</button>
-          </div>
-
-          <div class="studio-layout">
-            <!-- Left Builder Form -->
-            <div class="panel">
-              <div class="step-label"><span class="step-num">1</span> Select Business &amp; Product</div>
-              <div class="form-grid">
-                <div class="field">
-                  <label for="studioShopSelect">Your Shop</label>
-                  <select id="studioShopSelect"></select>
-                </div>
-                <div class="field">
-                  <label for="studioProductSelect">Product / Service</label>
-                  <select id="studioProductSelect"></select>
-                </div>
-                <div class="field full">
-                  <label for="studioCustomProduct">Or Promote a Custom Item / Bundle Name</label>
-                  <input id="studioCustomProduct" type="text" placeholder="Optional: overrides selected product name" />
-                </div>
-              </div>
-
-              <div class="step-label"><span class="step-num">2</span> Choose an Advertising Technique</div>
-              <div class="technique-picker" id="studioTechniquePicker"></div>
-
-              <div class="step-label"><span class="step-num">3</span> Customize Your Offer</div>
-              <div class="form-grid">
-                <div class="field">
-                  <label for="studioDiscount">Discount (%)</label>
-                  <input id="studioDiscount" type="number" min="5" max="70" value="20" />
-                </div>
-                <div class="field">
-                  <label for="studioCode">Promo Code</label>
-                  <input id="studioCode" type="text" value="LOCAL20" maxlength="18" />
-                </div>
-                <div class="field full">
-                  <label for="studioDuration">Campaign Duration</label>
-                  <select id="studioDuration">
-                    <option value="48 Hours">48 Hours (Flash Urgency)</option>
-                    <option value="This Weekend">This Weekend</option>
-                    <option value="7 Days" selected>7 Days</option>
-                    <option value="14 Days">14 Days</option>
-                    <option value="30 Days">30 Days</option>
-                  </select>
-                </div>
-              </div>
-
-              <div class="step-label"><span class="step-num">4</span> Choose Visibility &amp; Service Fee</div>
-              <div style="display:grid;gap:10px;">
-                <div class="boost-card active" id="boostOrganicCard" role="button" tabindex="0">
-                  <div>
-                    <strong>Organic Directory Listing</strong>
-                    <span>Shown in search, category filters &amp; your storefront profile.</span>
-                  </div>
-                  <strong style="color:var(--pine);">$0 fee</strong>
-                </div>
-                <div class="boost-card" id="boostPaidCard" role="button" tabindex="0">
-                  <div>
-                    <strong>Local Spotlight Boost (7 Days)</strong>
-                    <span>Pinned to homepage deals &amp; priority map visibility (~2.2× reach).</span>
-                  </div>
-                  <strong id="boostFeeLabel" style="color:var(--brand);">$5 service fee</strong>
-                </div>
-              </div>
-
-              <div style="margin-top:22px;display:flex;gap:10px;flex-wrap:wrap;">
-                <button class="btn btn-primary btn-lg" id="publishCampaignBtn" type="button" style="flex:1;">Publish Campaign Live</button>
-                <button class="btn btn-outline btn-lg" id="copyCaptionBtn" type="button">Copy Social Post</button>
-              </div>
-            </div>
-
-            <!-- Right Live Preview -->
-            <div class="preview-sticky">
-              <div class="panel">
-                <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;">
-                  <strong style="font-size:0.95rem;">Live Multi-Format Preview</strong>
-                  <span class="eyebrow pine" style="font-size:0.68rem;">Updates Instantly</span>
-                </div>
-
-                <div class="preview-tabs" role="tablist">
-                  <button type="button" class="active" data-preview="card">Directory Ad</button>
-                  <button type="button" data-preview="flyer">Printable Flyer</button>
-                  <button type="button" data-preview="social">Social Caption</button>
-                </div>
-
-                <div id="studioPreviewContainer"></div>
-
-                <div class="estimate-box">
-                  <div class="estimate-grid">
-                    <div>
-                      <strong id="estReach">1,450</strong>
-                      <span>Est. Local Views</span>
-                    </div>
-                    <div>
-                      <strong id="estClaims">68</strong>
-                      <span>Proj. Coupon Claims</span>
-                    </div>
-                    <div>
-                      <strong id="estCommission">5.0%</strong>
-                      <span>Sale Commission</span>
-                    </div>
-                  </div>
-                  <div class="fee-note-line">
-                    <span>Upfront Boost Service Fee</span>
-                    <strong id="estUpfrontFee">$0.00 (Organic)</strong>
-                  </div>
-                  <div class="fee-note-line" style="border-top:none;padding-top:4px;">
-                    <span>Commission charged only on redeemed Promotienda sales</span>
-                    <strong id="estPlanBadge">Growth Shop</strong>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ======================== PRICING & COMMISSION VIEW ======================== -->
-    <section class="view" id="view-pricing">
-      <div class="page-band">
-        <div class="container">
-          <div class="section-head">
-            <div>
-              <span class="eyebrow">Simple &amp; Honest Pricing</span>
-              <h2>Plans, service fees &amp; sales commission</h2>
-              <p>Start free with zero monthly risk. As your local sales grow, upgrade to slash your commission rate and unlock more Ad Studio boosts.</p>
-            </div>
-
-            <div class="billing-switch" role="group" aria-label="Billing frequency">
-              <button type="button" id="billMonthlyBtn" class="active">Monthly</button>
-              <button type="button" id="billAnnualBtn">Annual <span class="save-tag">Save 20%</span></button>
-            </div>
-          </div>
-
-          <div class="grid-3" id="pricingPlansGrid"></div>
-        </div>
-      </div>
-
-      <!-- Interactive Commission Calculator -->
-      <div class="page-band alt">
-        <div class="container">
-          <div class="section-head">
-            <div>
-              <span class="eyebrow pine">Interactive Estimator</span>
-              <h2>Commission &amp; take-home profit calculator</h2>
-              <p>Slide the numbers to match your shop and see exactly what Promotienda charges—and what stays in your pocket.</p>
-            </div>
-          </div>
-
-          <div class="calc-layout">
-            <div class="panel">
-              <div class="slider-group">
-                <div class="slider-head">
-                  <label for="calcAvgOrder">Average Order Value</label>
-                  <strong id="calcAvgOrderVal">$30</strong>
-                </div>
-                <input type="range" id="calcAvgOrder" min="8" max="200" step="2" value="30" />
-              </div>
-
-              <div class="slider-group">
-                <div class="slider-head">
-                  <label for="calcOrders">Monthly Orders via Promotienda</label>
-                  <strong id="calcOrdersVal">60 orders</strong>
-                </div>
-                <input type="range" id="calcOrders" min="5" max="300" step="5" value="60" />
-              </div>
-
-              <div class="slider-group">
-                <div class="slider-head">
-                  <label for="calcBoosts">Local Spotlight Ad Boosts / month</label>
-                  <strong id="calcBoostsVal">2 boosts</strong>
-                </div>
-                <input type="range" id="calcBoosts" min="0" max="10" step="1" value="2" />
-              </div>
-
-              <div class="field" style="margin-top:8px;">
-                <label for="calcPlanSelect">Selected Plan</label>
-                <select id="calcPlanSelect">
-                  <option value="starter">Starter Local ($0/mo · 8% commission)</option>
-                  <option value="growth" selected>Growth Shop ($19/mo · 5% commission)</option>
-                  <option value="pro">Neighborhood Pro ($49/mo · 2.5% commission)</option>
-                </select>
-              </div>
-            </div>
-
-            <div class="calc-results">
-              <span class="eyebrow pine" style="background:rgba(167,227,189,0.16);color:#a7e3bd;">Estimated Monthly Breakdown</span>
-              <div class="calc-kpis">
-                <div class="calc-kpi">
-                  <span>Gross Sales Generated</span>
-                  <strong id="calcGross">$1,800.00</strong>
-                </div>
-                <div class="calc-kpi highlight">
-                  <span>Owner Net Take-Home</span>
-                  <strong id="calcNet">$1,691.00</strong>
-                </div>
-                <div class="calc-kpi">
-                  <span>Sales Commission</span>
-                  <strong id="calcCommFee">$90.00</strong>
-                </div>
-                <div class="calc-kpi">
-                  <span>Plan + Ad Boost Fees</span>
-                  <strong id="calcFixedFee">$19.00</strong>
-                </div>
-              </div>
-              <p id="calcSummaryLine" style="margin:0 0 14px;font-size:0.88rem;color:#d6e0d9;"></p>
-
-              <div class="compare-bars" id="calcCompareBars"></div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Full Fee Schedule Table -->
-      <div class="page-band">
-        <div class="container">
-          <div class="section-head">
-            <div>
-              <span class="eyebrow amber">Full Transparency</span>
-              <h2>Platform fee &amp; commission schedule</h2>
-              <p>No hidden listing charges, no penalties for direct phone calls or walk-in visitors.</p>
-            </div>
-          </div>
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr>
-                  <th>Service / Transaction</th>
-                  <th>Starter Local</th>
-                  <th>Growth Shop</th>
-                  <th>Neighborhood Pro</th>
-                  <th>How It Works</th>
-                </tr>
-              </thead>
-              <tbody id="feeScheduleBody"></tbody>
-            </table>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ======================== OWNER PORTAL VIEW ======================== -->
-    <section class="view" id="view-portal">
-      <div class="page-band">
-        <div class="container">
-          <div class="portal-header">
-            <div>
-              <span class="eyebrow">Business Owner Dashboard</span>
-              <h2 class="font-display" style="font-size:clamp(1.85rem,3vw,2.5rem);margin-top:8px;">Manage your shop, ads &amp; payouts</h2>
-            </div>
-            <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
-              <select id="portalShopFilter" class="select-pill" aria-label="Filter dashboard by shop">
-                <option value="all">All Registered Shops</option>
-              </select>
-              <button class="btn btn-dark" type="button" data-route="ad-studio">+ New Ad Campaign</button>
-              <button class="btn btn-primary" type="button" id="portalAddShopBtn">+ Register Shop</button>
-            </div>
-          </div>
-
-          <div class="kpi-strip" id="portalKpiStrip"></div>
-
-          <div class="portal-tabs">
-            <button class="chip active" type="button" data-portal-tab="campaigns">Ad Campaigns</button>
-            <button class="chip" type="button" data-portal-tab="ledger">Commission Ledger</button>
-            <button class="chip" type="button" data-portal-tab="products">Products &amp; Services</button>
-          </div>
-
-          <div id="portalTabContent"></div>
-        </div>
+        <div class="grid-3" id="featuredProductsGrid"></div>
       </div>
     </section>
   </main>
@@ -612,9 +221,9 @@
     <div class="container">
       <div class="footer-grid">
         <div>
-          <div class="brand" style="color:#fff;margin-bottom:12px;">
+          <div class="brand" style="color:#fff;margin-bottom:10px;">
             <span class="brand-mark" aria-hidden="true">
-              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M3 9l1.5-5h15L21 9" />
                 <path d="M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0" />
                 <path d="M5 12v8a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-8" />
@@ -623,138 +232,60 @@
             </span>
             <span>Promotienda</span>
           </div>
-          <p style="max-width:300px;line-height:1.6;">
-            Putting hidden-gem local and small businesses on the map through one centralized storefront, practical advertising techniques, and transparent pay-as-you-grow commissions.
-          </p>
+          <p style="max-width:300px;">Helping neighbors discover verified local businesses, products, and active community deals—all in one place.</p>
         </div>
         <div>
-          <h4>Platform</h4>
-          <button class="footer-link" type="button" data-route="home">Home Overview</button>
-          <button class="footer-link" type="button" data-route="discover">Discover Local Shops</button>
-          <button class="footer-link" type="button" data-route="ad-studio">Ad Studio Builder</button>
-          <button class="footer-link" type="button" data-route="pricing">Pricing &amp; Commission</button>
+          <h4>For Shoppers</h4>
+          <a href="#promotions">Live Promotions</a>
+          <a href="#discover">Discover Shops</a>
+          <a href="#featured-products">Popular Products</a>
         </div>
         <div>
-          <h4>For Owners</h4>
-          <button class="footer-link" type="button" data-route="portal">Owner Portal</button>
-          <button class="footer-link" type="button" id="footerRegisterBtn">List Your Business Free</button>
-          <button class="footer-link" type="button" id="footerResetDemoBtn">Reset Demo Data</button>
+          <h4>For Business &amp; Staff</h4>
+          <a href="./auth.html?mode=register">Register Your Shop</a>
+          <a href="./auth.html?mode=login">Shop Owner Login</a>
+          <a href="./auth.html?mode=admin">Admin Console Login</a>
         </div>
         <div>
-          <h4>Weekly Neighborhood Digest</h4>
-          <p>Get newly opened local shops and weekend discount codes delivered every Friday.</p>
+          <h4>Weekly Local Deals</h4>
+          <p>Get newly opened shops and weekend coupon codes every Friday.</p>
           <form class="newsletter-form" id="newsletterForm">
-            <input type="email" required placeholder="you@neighborhood.com" aria-label="Email for newsletter" />
+            <input type="email" required placeholder="you@email.com" aria-label="Email for deals digest" />
             <button class="btn btn-primary btn-sm" type="submit">Join</button>
           </form>
         </div>
       </div>
       <div class="footer-bottom">
-        <span>© 2026 Promotienda Web-Based System · Demo Prototype</span>
-        <span>All data &amp; orders are simulated locally in your browser via localStorage.</span>
+        <span>© 2026 Promotienda · Customer Storefront View</span>
+        <span>Public browsing requires no account or login.</span>
       </div>
     </div>
   </footer>
 
-  <!-- ======================== STOREFRONT MODAL ======================== -->
+  <!-- Storefront Modal -->
   <div class="modal-backdrop" id="shopModal" aria-hidden="true">
-    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="shopModalTitle">
-      <button class="modal-close" type="button" data-close-modal="shopModal" aria-label="Close storefront modal">✕</button>
+    <div class="modal-dialog" role="dialog" aria-modal="true">
+      <button class="modal-close" type="button" data-close-modal="shopModal" aria-label="Close">✕</button>
       <div id="shopModalContent"></div>
     </div>
   </div>
 
-  <!-- ======================== CHECKOUT / COMMISSION MODAL ======================== -->
+  <!-- Customer Order Modal (clean shopper receipt — no internal commission info) -->
   <div class="modal-backdrop" id="orderModal" aria-hidden="true">
-    <div class="modal-dialog narrow" role="dialog" aria-modal="true" aria-labelledby="orderModalTitle">
-      <button class="modal-close" type="button" data-close-modal="orderModal" aria-label="Close checkout modal">✕</button>
+    <div class="modal-dialog narrow" role="dialog" aria-modal="true">
+      <button class="modal-close" type="button" data-close-modal="orderModal" aria-label="Close">✕</button>
       <div class="modal-body" id="orderModalContent"></div>
     </div>
   </div>
 
-  <!-- ======================== REGISTER BUSINESS MODAL ======================== -->
-  <div class="modal-backdrop" id="registerModal" aria-hidden="true">
-    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="registerModalTitle">
-      <button class="modal-close" type="button" data-close-modal="registerModal" aria-label="Close registration modal">✕</button>
-      <div class="modal-body">
-        <span class="eyebrow pine">Join Promotienda</span>
-        <h3 id="registerModalTitle" class="font-display" style="font-size:1.75rem;margin-top:8px;">List your local business</h3>
-        <p style="margin:6px 0 20px;color:var(--ink-soft);font-size:0.92rem;">
-          Your shop immediately appears in the Discover directory, interactive map, Ad Studio, and Owner Portal.
-        </p>
-
-        <form id="registerShopForm" class="form-grid">
-          <div class="field">
-            <label for="regName">Business Name *</label>
-            <input id="regName" required placeholder="e.g. Mateo's Flower Cart" />
-          </div>
-          <div class="field">
-            <label for="regCategory">Category *</label>
-            <select id="regCategory" required>
-              <option value="Food & Bakery">Food &amp; Bakery</option>
-              <option value="Coffee & Tea">Coffee &amp; Tea</option>
-              <option value="Fashion & Crafts">Fashion &amp; Crafts</option>
-              <option value="Home & Repairs">Home &amp; Repairs</option>
-              <option value="Wellness & Beauty">Wellness &amp; Beauty</option>
-              <option value="Books & Gifts">Books &amp; Gifts</option>
-            </select>
-          </div>
-          <div class="field">
-            <label for="regOwner">Owner Name *</label>
-            <input id="regOwner" required placeholder="e.g. Mateo Santos" />
-          </div>
-          <div class="field">
-            <label for="regNeighborhood">Neighborhood *</label>
-            <input id="regNeighborhood" required placeholder="e.g. Maple Street District" />
-          </div>
-          <div class="field">
-            <label for="regAddress">Street Address *</label>
-            <input id="regAddress" required placeholder="e.g. 214 Oak Ave" />
-          </div>
-          <div class="field">
-            <label for="regPhone">Phone Number *</label>
-            <input id="regPhone" required placeholder="(555) 123-4567" />
-          </div>
-          <div class="field">
-            <label for="regEmail">Contact Email *</label>
-            <input id="regEmail" type="email" required placeholder="hello@yourshop.local" />
-          </div>
-          <div class="field">
-            <label for="regPlan">Commission Plan</label>
-            <select id="regPlan">
-              <option value="starter">Starter Local ($0/mo · 8% commission)</option>
-              <option value="growth" selected>Growth Shop ($19/mo · 5% commission)</option>
-              <option value="pro">Neighborhood Pro ($49/mo · 2.5% commission)</option>
-            </select>
-          </div>
-          <div class="field full">
-            <label for="regTagline">Short Tagline *</label>
-            <input id="regTagline" required placeholder="What makes your shop special in one sentence?" />
-          </div>
-          <div class="field">
-            <label for="regProduct">First Featured Product / Service *</label>
-            <input id="regProduct" required placeholder="e.g. Fresh Seasonal Bouquet" />
-          </div>
-          <div class="field">
-            <label for="regPrice">Price ($)</label>
-            <input id="regPrice" type="number" step="0.01" min="1" required value="25.00" />
-          </div>
-          <div class="field full" style="margin-top:6px;">
-            <button class="btn btn-primary btn-lg btn-block" type="submit">Publish Shop on Promotienda</button>
-          </div>
-        </form>
-      </div>
-    </div>
-  </div>
-
-  <!-- ======================== SAVED SHOPS MODAL ======================== -->
+  <!-- Saved Shops Modal -->
   <div class="modal-backdrop" id="savedModal" aria-hidden="true">
-    <div class="modal-dialog narrow" role="dialog" aria-modal="true" aria-labelledby="savedModalTitle">
-      <button class="modal-close" type="button" data-close-modal="savedModal" aria-label="Close saved shops">✕</button>
+    <div class="modal-dialog narrow" role="dialog" aria-modal="true">
+      <button class="modal-close" type="button" data-close-modal="savedModal" aria-label="Close">✕</button>
       <div class="modal-body">
-        <span class="eyebrow">Community Favorites</span>
-        <h3 id="savedModalTitle" class="font-display" style="font-size:1.6rem;margin-top:8px;">Your Saved Shops</h3>
-        <div id="savedModalList" style="margin-top:16px;"></div>
+        <span class="eyebrow">Your Bookmarks</span>
+        <h3 class="font-display" style="font-size:1.55rem;margin-top:8px;">Saved Local Shops</h3>
+        <div id="savedModalList" style="margin-top:14px;"></div>
       </div>
     </div>
   </div>
@@ -762,6 +293,6 @@
   <div class="toast-container" id="toastContainer" aria-live="polite"></div>
 
   <script src="./data.js"></script>
-  <script src="./app.js"></script>
+  <script src="./customer.js"></script>
 </body>
 </html>

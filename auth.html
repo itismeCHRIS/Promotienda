@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign In or Register Shop — Promotienda</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="auth-page">
+    <!-- Left Brand Column -->
+    <aside class="auth-brand-side">
+      <div>
+        <a href="./index.html" class="brand" style="color:#fff;">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 9l1.5-5h15L21 9" />
+              <path d="M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0" />
+              <path d="M5 12v8a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-8" />
+              <path d="M10 21v-5h4v5" />
+            </svg>
+          </span>
+          <span>Promotienda</span>
+        </a>
+
+        <h1 class="font-display" style="font-size:clamp(2rem,3.4vw,2.9rem);margin-top:34px;line-height:1.1;">
+          Role-based access for owners &amp; platform admins.
+        </h1>
+        <p style="color:#cbd6cf;margin-top:14px;font-size:0.97rem;max-width:440px;">
+          Customers browse freely with zero login. Business owners sign in to advertise products with Ad Studio and track payouts. Administrators review listings, campaigns, and commission rates.
+        </p>
+
+        <div class="auth-hero-photo">
+          <img src="./assets/hero-market.jpg" alt="Local neighborhood shops on Promotienda" />
+        </div>
+      </div>
+
+      <div style="margin-top:26px;font-size:0.84rem;color:#b8c7be;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;">
+        <a href="./index.html" style="color:#fff;font-weight:700;">← Back to Customer View (No Login)</a>
+        <span>Prototype Demo Auth</span>
+      </div>
+    </aside>
+
+    <!-- Right Auth Card -->
+    <main class="auth-form-side">
+      <div class="auth-card">
+        <div class="auth-tabs" role="tablist">
+          <button type="button" data-mode="login" class="active">Owner Login</button>
+          <button type="button" data-mode="register">Register Shop</button>
+          <button type="button" data-mode="admin">Admin Login</button>
+        </div>
+
+        <div id="authAlert"></div>
+
+        <!-- OWNER LOGIN -->
+        <form id="ownerLoginForm" style="display:block;">
+          <span class="role-chip owner">Shop Owner Portal</span>
+          <h2 class="font-display" style="font-size:1.7rem;margin:8px 0 4px;">Welcome back</h2>
+          <p style="margin:0 0 18px;color:var(--ink-soft);font-size:0.9rem;">Sign in to manage your storefront, run Ad Studio promotions, and view payouts.</p>
+
+          <div class="field" style="margin-bottom:13px;">
+            <label for="ownerEmail">Owner Email</label>
+            <input id="ownerEmail" type="email" required placeholder="elena@hearthandcrumb.local" />
+          </div>
+          <div class="field" style="margin-bottom:18px;">
+            <label for="ownerPassword">Password</label>
+            <input id="ownerPassword" type="password" required placeholder="Enter password" />
+          </div>
+          <button class="btn btn-primary btn-lg btn-block" type="submit">Sign In to Owner Dashboard</button>
+
+          <div class="demo-creds">
+            <strong>Demo Shop Owner Accounts (click to fill):</strong>
+            <div class="demo-cred-row">
+              <span><strong>Elena</strong> · Hearth &amp; Crumb Bakery</span>
+              <button class="btn btn-outline btn-sm" type="button" data-fill-email="elena@hearthandcrumb.local" data-fill-pass="owner123" data-fill-target="owner">Fill</button>
+            </div>
+            <div class="demo-cred-row">
+              <span><strong>David</strong> · Roast &amp; Linden Coffee</span>
+              <button class="btn btn-outline btn-sm" type="button" data-fill-email="david@roastandlinden.local" data-fill-pass="owner123" data-fill-target="owner">Fill</button>
+            </div>
+          </div>
+        </form>
+
+        <!-- OWNER & SHOP REGISTRATION -->
+        <form id="registerForm" style="display:none;">
+          <span class="role-chip owner">New Partner Onboarding</span>
+          <h2 class="font-display" style="font-size:1.65rem;margin:8px 0 4px;">Register your business</h2>
+          <p style="margin:0 0 16px;color:var(--ink-soft);font-size:0.88rem;">Create your owner login and submit your shop. New listings go live on Customer View once approved by an Admin.</p>
+
+          <div class="form-grid">
+            <div class="field">
+              <label for="regOwnerName">Owner Full Name *</label>
+              <input id="regOwnerName" required placeholder="Mateo Santos" />
+            </div>
+            <div class="field">
+              <label for="regEmail">Login Email *</label>
+              <input id="regEmail" type="email" required placeholder="mateo@flowers.local" />
+            </div>
+            <div class="field">
+              <label for="regPass">Password *</label>
+              <input id="regPass" type="password" minlength="6" required placeholder="Min. 6 characters" />
+            </div>
+            <div class="field">
+              <label for="regConfirm">Confirm Password *</label>
+              <input id="regConfirm" type="password" minlength="6" required placeholder="Repeat password" />
+            </div>
+            <div class="field">
+              <label for="regShopName">Business / Shop Name *</label>
+              <input id="regShopName" required placeholder="Mateo's Flower Cart" />
+            </div>
+            <div class="field">
+              <label for="regCategory">Category *</label>
+              <select id="regCategory" required>
+                <option value="Food & Bakery">Food &amp; Bakery</option>
+                <option value="Coffee & Tea">Coffee &amp; Tea</option>
+                <option value="Fashion & Crafts">Fashion &amp; Crafts</option>
+                <option value="Home & Repairs">Home &amp; Repairs</option>
+                <option value="Wellness & Beauty">Wellness &amp; Beauty</option>
+                <option value="Books & Gifts">Books &amp; Gifts</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="regNeighborhood">Neighborhood *</label>
+              <input id="regNeighborhood" required placeholder="Maple Street District" />
+            </div>
+            <div class="field">
+              <label for="regAddress">Street Address *</label>
+              <input id="regAddress" required placeholder="214 Oak Ave" />
+            </div>
+            <div class="field">
+              <label for="regPhone">Phone *</label>
+              <input id="regPhone" required placeholder="(555) 123-4567" />
+            </div>
+            <div class="field">
+              <label for="regPlan">Commission Plan</label>
+              <select id="regPlan">
+                <option value="starter">Starter Local ($0/mo · 8%)</option>
+                <option value="growth" selected>Growth Shop ($19/mo · 5%)</option>
+                <option value="pro">Neighborhood Pro ($49/mo · 2.5%)</option>
+              </select>
+            </div>
+            <div class="field full">
+              <label for="regTagline">Short Shop Tagline *</label>
+              <input id="regTagline" required placeholder="Fresh seasonal bouquets & handmade floral wraps." />
+            </div>
+            <div class="field">
+              <label for="regProduct">First Product / Service *</label>
+              <input id="regProduct" required placeholder="Seasonal Bouquet" />
+            </div>
+            <div class="field">
+              <label for="regPrice">Price ($) *</label>
+              <input id="regPrice" type="number" step="0.01" min="1" value="25.00" required />
+            </div>
+            <div class="field full" style="margin-top:6px;">
+              <button class="btn btn-primary btn-lg btn-block" type="submit">Create Owner Account &amp; Submit Shop</button>
+            </div>
+          </div>
+        </form>
+
+        <!-- ADMIN LOGIN -->
+        <form id="adminLoginForm" style="display:none;">
+          <span class="role-chip admin">Administrator Console</span>
+          <h2 class="font-display" style="font-size:1.7rem;margin:8px 0 4px;">Admin Sign In</h2>
+          <p style="margin:0 0 18px;color:var(--ink-soft);font-size:0.9rem;">Restricted access for approving shops, moderating ads, managing owners, and configuring commission fees.</p>
+
+          <div class="field" style="margin-bottom:13px;">
+            <label for="adminEmail">Admin Email</label>
+            <input id="adminEmail" type="email" required placeholder="admin@promotienda.local" />
+          </div>
+          <div class="field" style="margin-bottom:18px;">
+            <label for="adminPassword">Password</label>
+            <input id="adminPassword" type="password" required placeholder="Enter admin password" />
+          </div>
+          <button class="btn btn-admin btn-lg btn-block" type="submit">Sign In to Admin Console</button>
+
+          <div class="demo-creds">
+            <strong>Demo Admin Account (click to fill):</strong>
+            <div class="demo-cred-row">
+              <span><code>admin@promotienda.local</code> / <code>admin123</code></span>
+              <button class="btn btn-outline btn-sm" type="button" data-fill-email="admin@promotienda.local" data-fill-pass="admin123" data-fill-target="admin">Fill</button>
+            </div>
+          </div>
+        </form>
+
+        <p style="margin:18px 0 0;font-size:0.76rem;color:var(--ink-muted);text-align:center;">
+          Simulated client-side authentication via <code>localStorage</code> for demo use only.
+        </p>
+      </div>
+    </main>
+  </div>
+
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <script src="./data.js"></script>
+  <script src="./auth.js"></script>
+</body>
+</html>
